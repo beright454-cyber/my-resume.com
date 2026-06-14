@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subrata Mondal | Executive 8D Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+    /* Palette */
+    --neon-cyan: #00f0ff;
+    --neon-purple: #b026ff;
+    --neon-blue: #3b82f6;
+    
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(0, 240, 255, 0.4);
+    
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    cursor: none; 
+    /* Colorful Animated Background */
+    background: linear-gradient(-45deg, #1a0b2e, #4c1d95, #0f172a, #004280, #701a75);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========================================================
+   NEW: 3D CUBES AND SPHERES BACKGROUND
+   ======================================================== */
+.colorful-3d-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+/* 3D Sphere Styles */
+.bg-sphere {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(0,240,255,0.4) 30%, rgba(176,38,255,0.5) 80%);
+    box-shadow: inset -20px -20px 40px rgba(0,0,0,0.5), 0 20px 40px rgba(0,0,0,0.4);
+    animation: floatShape 15s infinite ease-in-out alternate;
+}
+
+.sphere1 { width: 150px; height: 150px; top: 10%; left: 10%; animation-duration: 18s; }
+.sphere2 { width: 80px; height: 80px; bottom: 20%; right: 15%; animation-duration: 12s; animation-delay: -5s; }
+.sphere3 { width: 200px; height: 200px; top: 60%; left: -5%; animation-duration: 22s; opacity: 0.6; }
+
+/* 3D Cube Styles */
+.bg-cube-wrapper {
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: rotateCube 25s infinite linear;
+}
+
+.cube1 { top: 20%; right: 10%; transform: scale(1.2); }
+.cube2 { bottom: 10%; left: 30%; transform: scale(0.8); animation-duration: 35s; animation-direction: reverse; }
+.cube3 { top: 70%; right: 40%; transform: scale(0.5); animation-duration: 15s; opacity: 0.5; }
+
+.bg-cube {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    transform-style: preserve-3d;
+}
+
+.cube-face {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    backdrop-filter: blur(5px);
+    box-shadow: inset 0 0 20px rgba(176, 38, 255, 0.2);
+}
+
+.bg-cube .front  { transform: translateZ(50px); }
+.bg-cube .back   { transform: translateZ(-50px) rotateY(180deg); }
+.bg-cube .right  { transform: translateX(50px) rotateY(90deg); }
+.bg-cube .left   { transform: translateX(-50px) rotateY(-90deg); }
+.bg-cube .top    { transform: translateY(-50px) rotateX(90deg); }
+.bg-cube .bottom { transform: translateY(50px) rotateX(-90deg); }
+
+@keyframes floatShape {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(20deg); }
+}
+
+@keyframes rotateCube {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+/* Custom Glowing Cursor */
+.cursor-glow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    filter: blur(15px);
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out, background 0.3s;
+    mix-blend-mode: screen;
+}
+
+h1, h2, h3, .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* --- LANGUAGE TOGGLE --- */
+.lang-toggle-btn {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 100000;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    cursor: none;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang-toggle-btn:hover {
+    background: rgba(0, 240, 255, 0.2);
+    transform: scale(1.05);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.container {
+    width: 100%;
+    padding: 80px 0 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 70px;
+}
+
+.slide {
+    width: 92%;
+    max-width: 1300px;
+    min-height: 85vh;
+    border-radius: 35px;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(25px);
+    background: rgba(10, 15, 30, 0.5); /* Darker glass for readability over bright bg */
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+        0 25px 70px rgba(0,0,0,0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), transparent);
+    pointer-events: none;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+}
+
+.profile {
+    text-align: center;
+}
+
+h1 {
+    font-size: 68px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #fff, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.hero h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+.btn-group {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 18px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+    cursor: none;
+    overflow: hidden;
+    position: relative;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    background: rgba(0, 240, 255, 0.15);
+    color: #fff;
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 10px 25px rgba(0, 240, 255, 0.3);
+}
+
+.btn i {
+    font-size: 24px;
+    color: var(--neon-cyan);
+}
+
+.section-title {
+    font-size: 42px;
+    margin-bottom: 45px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title i {
+    color: var(--neon-purple);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 35px;
+    backdrop-filter: blur(14px);
+    transition: box-shadow 0.5s ease, border-color 0.5s ease;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    border-color: var(--glass-hover);
+    box-shadow: 0 15px 45px rgba(0, 240, 255, 0.2);
+}
+
+.card > h3, .card > p, .card > ul {
+    transform: translateZ(30px);
+}
+
+.card h3 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: var(--neon-cyan);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card p, li {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-muted);
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+li i {
+    color: var(--neon-purple);
+}
+
+.highlight {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 45px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan);
+    transition: 0.3s;
+}
+
+.timeline-item:hover::before {
+    background: var(--neon-cyan);
+    transform: scale(1.5);
+}
+
+.skill-bar {
+    margin-bottom: 25px;
+}
+
+.skill-bar span {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-main);
+}
+
+.bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    box-shadow: 0 0 10px var(--neon-cyan);
+    animation: load 2s ease forwards;
+    transform-origin: left;
+}
+
+footer {
+    text-align: center;
+    padding: 50px;
+    font-size: 16px;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* FLOATING PREMIUM DOCK */
+.floating-dock {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 99999;
+}
+
+.dock-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 28px;
+    color: white;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(0, 0, 0, 0.4);
+    cursor: none;
+}
+
+.dock-btn:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 15px 30px rgba(0, 240, 255, 0.3);
+    border-color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.2);
+}
+
+.chatbot i { color: var(--neon-purple); }
+.github i { color: var(--text-main); }
+.whatsapp i { color: #25D366; }
+.email i { color: #EA4335; }
+
+@keyframes load { 
+    from { transform: scaleX(0); } 
+    to { transform: scaleX(1); } 
+}
+
+@media(max-width: 768px) {
+    .slide { padding: 40px 25px; border-radius: 25px; }
+    h1 { font-size: 42px; }
+    .hero h2 { font-size: 18px; }
+    .section-title { font-size: 28px; }
+    .card h3 { font-size: 22px; }
+    .lang-toggle-btn { top: 15px; right: 15px; font-size: 14px; padding: 8px 15px; }
+    .cursor-glow { display: none; }
+    body { cursor: auto; }
+    .btn, .dock-btn, .lang-toggle-btn { cursor: pointer; }
+    .colorful-3d-bg { display: none; } /* Disable heavy 3D elements on mobile for performance */
+}
+
+/* ========================================================
+   iPHONE 17 PRO MAX IFRAME MODAL STYLES
+   ======================================================== */
+.phone-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    z-index: 9999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.phone-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.iphone-frame {
+    width: 430px;
+    height: 932px;
+    max-width: 90vw;
+    max-height: 85vh;
+    background: #000;
+    border-radius: 55px;
+    border: 14px solid #1a1a1a;
+    box-shadow: 
+        0 0 0 2px #444, 
+        0 0 0 6px #050505, 
+        0 30px 60px rgba(0, 240, 255, 0.15);
+    position: relative;
+    transform: translateY(100px) scale(0.9);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.phone-modal.active .iphone-frame {
+    transform: translateY(0) scale(1);
+}
+
+.dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 125px;
+    height: 35px;
+    background: #000;
+    border-radius: 25px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    box-shadow: inset 0 0 4px rgba(255,255,255,0.1);
+}
+
+.dynamic-island .camera {
+    width: 12px; height: 12px;
+    background: #111;
+    border-radius: 50%;
+    box-shadow: inset 0 0 2px rgba(255,255,255,0.3);
+}
+
+.dynamic-island .sensor {
+    width: 8px; height: 8px;
+    background: #111;
+    border-radius: 50%;
+    box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
+}
+
+.iphone-screen {
+    flex: 1;
+    width: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    background: #fff; 
+    position: relative;
+}
+
+.iphone-screen iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close-phone-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.close-phone-btn:hover {
+    background: rgba(255, 0, 0, 0.6);
+    transform: scale(1.1) rotate(90deg);
+}
+
+@media(max-width: 768px) {
+    .close-phone-btn {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+    .iphone-frame {
+        border-width: 8px;
+        border-radius: 40px;
+    }
+    .iphone-screen { border-radius: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="colorful-3d-bg">
+    <div class="bg-sphere sphere1"></div>
+    <div class="bg-sphere sphere2"></div>
+    <div class="bg-sphere sphere3"></div>
+    
+    <div class="bg-cube-wrapper cube1">
+        <div class="bg-cube">
+            <div class="cube-face front"></div>
+            <div class="cube-face back"></div>
+            <div class="cube-face right"></div>
+            <div class="cube-face left"></div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+    </div>
+    
+    <div class="bg-cube-wrapper cube2">
+        <div class="bg-cube">
+            <div class="cube-face front"></div>
+            <div class="cube-face back"></div>
+            <div class="cube-face right"></div>
+            <div class="cube-face left"></div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+    </div>
+
+    <div class="bg-cube-wrapper cube3">
+        <div class="bg-cube">
+            <div class="cube-face front"></div>
+            <div class="cube-face back"></div>
+            <div class="cube-face right"></div>
+            <div class="cube-face left"></div>
+            <div class="cube-face top"></div>
+            <div class="cube-face bottom"></div>
+        </div>
+    </div>
+</div>
+
+<div class="cursor-glow"></div>
+
+<button class="lang-toggle-btn" onclick="toggleLanguage()">
+    <i class="ph ph-translate"></i> <span id="lang-btn-text">Zmień na Polski</span>
+</button>
+
+<div class="container">
+
+<section class="slide hero" data-aos="fade-up">
+    <div class="slide-content profile">
+        <h1 data-i18n="name">SUBRATA MONDAL</h1>
+        <h2 data-i18n="title">Industrial Coating Specialist • AI & Automation Enthusiast • International Business Development</h2>
+        <p data-i18n="hero_desc">
+            Combining industrial manufacturing expertise, international business experience, AI innovation, and digital automation to create smarter business solutions and global growth opportunities.
+        </p>
+
+        <div class="btn-group">
+            <a href="tel:+48510820441" class="btn">
+                <i class="ph ph-phone-call"></i> <span data-i18n="btn_call">Call Me</span>
+            </a>
+            <a href="mailto:beright454@gmail.com" class="btn">
+                <i class="ph ph-envelope-simple"></i> <span data-i18n="btn_email">Email Me</span>
+            </a>
+            <a href="#" onclick="window.print(); return false;" class="btn">
+                <i class="ph ph-download-simple"></i> <span data-i18n="btn_download">Download Resume</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-user-circle"></i> <span data-i18n="sec_prof">Professional Profile</span></h2>
+
+        <div class="grid">
+            <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="ph ph-globe-hemisphere-west"></i> <span data-i18n="card_global_title">Global Experience</span></h3>
+                <p data-i18n="card_global_desc">
+                    Experienced industrial professional with international work experience across India, Qatar, UAE, and Poland.
+                </p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="ph ph-translate"></i> <span data-i18n="card_lang_title">Languages</span></h3>
+                <ul id="lang_list"></ul>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="300">
+                <h3><i class="ph ph-target"></i> <span data-i18n="card_core_title">Core Strengths</span></h3>
+                <ul id="core_list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-airplane-tilt"></i> <span data-i18n="sec_journey">International Journey</span></h2>
+
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="100">
+                <h3><i class="ph ph-map-pin"></i> <span data-i18n="time_ind_title">India</span></h3>
+                <p data-i18n="time_ind_desc">Started career in industrial sandblasting and spray painting with strong focus on industrial coating and surface preparation.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                <h3><i class="ph ph-map-pin"></i> <span data-i18n="time_qat_title">Qatar</span></h3>
+                <p data-i18n="time_qat_desc">Worked in customer communication, playground product sales, client handling, measurements, and installation coordination.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="300">
+                <h3><i class="ph ph-map-pin"></i> <span data-i18n="time_uae_title">Dubai</span></h3>
+                <p data-i18n="time_uae_desc">Expanded sales and technical support experience while working with international customers and industrial operations.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="400">
+                <h3><i class="ph ph-map-pin"></i> <span data-i18n="time_pol_title">Poland — Vinci Play</span></h3>
+                <p data-i18n="time_pol_desc">Currently working in industrial manufacturing, intumescent painting, blasting, finishing, and European quality systems.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-wrench"></i> <span data-i18n="sec_tech">Technical Expertise</span></h2>
+
+        <div class="grid">
+            <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.15" data-aos="fade-up">
+                <h3><i class="ph ph-factory"></i> <span data-i18n="card_ind_skills">Industrial Skills</span></h3>
+                <ul id="skill_list"></ul>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="150">
+                <h3><i class="ph ph-chart-bar"></i> <span data-i18n="card_skill_levels">Professional Skill Levels</span></h3>
+
+                <div class="skill-bar">
+                    <span><span data-i18n="skill_1">Sandblasting</span> <span>95%</span></span>
+                    <div class="bar"><div class="fill" style="width:95%"></div></div>
+                </div>
+
+                <div class="skill-bar">
+                    <span><span data-i18n="skill_2">Spray Painting</span> <span>92%</span></span>
+                    <div class="bar"><div class="fill" style="width:92%"></div></div>
+                </div>
+
+                <div class="skill-bar">
+                    <span><span data-i18n="skill_3">Industrial Coating</span> <span>90%</span></span>
+                    <div class="bar"><div class="fill" style="width:90%"></div></div>
+                </div>
+
+                <div class="skill-bar">
+                    <span><span data-i18n="skill_4">Quality Assurance</span> <span>88%</span></span>
+                    <div class="bar"><div class="fill" style="width:88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-cpu"></i> <span data-i18n="sec_ai">AI & Technology Skills</span></h2>
+
+        <div class="grid">
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up">
+                <h3><i class="ph ph-robot"></i> <span data-i18n="ai_title">Artificial Intelligence</span></h3>
+                <ul id="ai_list"></ul>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="ph ph-code"></i> <span data-i18n="web_title">Web Development</span></h3>
+                <ul id="web_list"></ul>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="ph ph-gear"></i> <span data-i18n="auto_title">Automation Systems</span></h3>
+                <ul id="auto_list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-folder-star"></i> <span data-i18n="sec_port">Portfolio & Achievements</span></h2>
+
+        <div class="grid">
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up">
+                <h3><i class="ph ph-rocket-launch"></i> <span data-i18n="port_1_title">AI Business Assistant</span></h3>
+                <p data-i18n="port_1_desc">Developed AI-powered support concepts using Google Sheets, Apps Script, HTML, CSS, and JavaScript for customer support automation.</p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="ph ph-trend-up"></i> <span data-i18n="port_2_title">Company Automation</span></h3>
+                <p data-i18n="port_2_desc">Created automation systems to simplify company workflows and reduce repetitive manual data entry operations.</p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="ph ph-browser"></i> <span data-i18n="port_3_title">Web Applications</span></h3>
+                <p data-i18n="port_3_desc">Built responsive web applications and business tools for workflow improvement and digital management.</p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="300">
+                <h3><i class="ph ph-medal"></i> <span data-i18n="port_4_title">International Experience</span></h3>
+                <p data-i18n="port_4_desc">Successfully adapted to multicultural environments and international manufacturing standards across multiple countries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-sparkle"></i> <span data-i18n="sec_diff">Why I Am Different</span></h2>
+
+        <div class="grid">
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up">
+                <h3><i class="ph ph-hard-hat"></i> <span data-i18n="diff_1_title">Industrial Knowledge</span></h3>
+                <p data-i18n="diff_1_desc">Hands-on experience in industrial coating, manufacturing operations, and quality-focused production systems.</p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="ph ph-handshake"></i> <span data-i18n="diff_2_title">International Sales Experience</span></h3>
+                <p data-i18n="diff_2_desc">Customer communication, client handling, sales operations, and cross-cultural business interaction.</p>
+            </div>
+
+            <div class="card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="ph ph-lightning"></i> <span data-i18n="diff_3_title">Technology & AI</span></h3>
+                <p data-i18n="diff_3_desc">Combining AI tools, automation, and digital systems with practical industrial experience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide">
+    <div class="slide-content">
+        <h2 class="section-title"><i class="ph ph-eye"></i> <span data-i18n="sec_vision">Vision & Contact</span></h2>
+
+        <div class="card" data-tilt data-tilt-max="8" data-aos="zoom-in" style="text-align:center; max-width:900px; margin:auto;">
+            <h3><i class="ph ph-star"></i> <span data-i18n="vision_title">Future Vision</span></h3>
+            <p>
+                <span data-i18n="vision_desc">My goal is to combine manufacturing expertise with AI technology, automation, and international business development to create smarter and more efficient systems for the future.</span>
+                <br><br>
+                <span class="highlight" style="color: var(--neon-cyan); font-style: italic;" data-i18n="vision_quote">“The future belongs to people who combine practical experience with technology.”</span>
+            </p>
+
+            <br><br>
+
+            <h3><i class="ph ph-address-book"></i> <span data-i18n="contact_title">Contact</span></h3>
+            <p style="font-size: 18px;">
+                Subrata Mondal<br><br>
+                <i class="ph ph-map-pin" style="color:var(--neon-purple);"></i> Łowicz, Poland<br><br>
+                <i class="ph ph-phone" style="color:var(--neon-purple);"></i> +48 510 820 441<br><br>
+                <i class="ph ph-envelope-simple" style="color:var(--neon-purple);"></i> beright454@gmail.com
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer data-i18n="footer_text">
+    © 2026 Subrata Mondal | Executive 8D Portfolio Presentation
+</footer>
+
+<div class="floating-dock">
+    <a href="#" onclick="openPhoneModal(event, 'https://script.google.com/macros/s/AKfycbzQMklznupD2tIYKdyfXTQPDDCZke-Fg5j0xnms-ety_vg3ML0ENERGUMKrv81o_xoHJw/exec')" class="dock-btn chatbot"><i class="ph ph-robot"></i></a>
+    <a href="https://github.com/yourusername" target="_blank" class="dock-btn github"><i class="ph ph-github-logo"></i></a>
+    <a href="https://wa.me/48510820441" target="_blank" class="dock-btn whatsapp"><i class="ph ph-whatsapp-logo"></i></a>
+    <a href="mailto:beright454@gmail.com" class="dock-btn email"><i class="ph ph-envelope-simple"></i></a>
+</div>
+
+</div>
+
+<div class="phone-modal" id="phoneModal">
+    <button class="close-phone-btn" onclick="closePhoneModal()">
+        <i class="ph ph-x"></i>
+    </button>
+    <div class="iphone-frame">
+        <div class="dynamic-island">
+            <div class="sensor"></div>
+            <div class="camera"></div>
+        </div>
+        <div class="iphone-screen">
+            <iframe id="chatbotIframe" src="" title="AI Chatbot Interface"></iframe>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Initialize Scroll Animations
+AOS.init({
+    duration: 800,
+    once: false,
+    offset: 100
+});
+
+// Custom Cursor Logic
+const cursor = document.querySelector('.cursor-glow');
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+});
+
+// Add hover effects to cursor when hovering over links/buttons
+const interactables = document.querySelectorAll('a, button, .card');
+interactables.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        cursor.style.background = 'var(--neon-purple)';
+    });
+    el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.style.background = 'var(--neon-cyan)';
+    });
+});
+
+// Translation Data
+const translations = {
+    "en": {
+        "name": "SUBRATA MONDAL",
+        "title": "Industrial Coating Specialist • AI & Automation Enthusiast • International Business Development",
+        "hero_desc": "Combining industrial manufacturing expertise, international business experience, AI innovation, and digital automation to create smarter business solutions and global growth opportunities.",
+        "btn_call": "Call Me",
+        "btn_email": "Email Me",
+        "btn_download": "Download Resume",
+        "sec_prof": "Professional Profile",
+        "card_global_title": "Global Experience",
+        "card_global_desc": "Experienced industrial professional with international work experience across India, Qatar, UAE, and Poland.",
+        "card_lang_title": "Languages",
+        "card_core_title": "Core Strengths",
+        "sec_journey": "International Journey",
+        "time_ind_title": "India",
+        "time_ind_desc": "Started career in industrial sandblasting and spray painting with strong focus on industrial coating and surface preparation.",
+        "time_qat_title": "Qatar",
+        "time_qat_desc": "Worked in customer communication, playground product sales, client handling, measurements, and installation coordination.",
+        "time_uae_title": "Dubai",
+        "time_uae_desc": "Expanded sales and technical support experience while working with international customers and industrial operations.",
+        "time_pol_title": "Poland — Vinci Play",
+        "time_pol_desc": "Currently working in industrial manufacturing, intumescent painting, blasting, finishing, and European quality systems.",
+        "sec_tech": "Technical Expertise",
+        "card_ind_skills": "Industrial Skills",
+        "card_skill_levels": "Professional Skill Levels",
+        "skill_1": "Sandblasting",
+        "skill_2": "Spray Painting",
+        "skill_3": "Industrial Coating",
+        "skill_4": "Quality Assurance",
+        "sec_ai": "AI & Technology Skills",
+        "ai_title": "Artificial Intelligence",
+        "web_title": "Web Development",
+        "auto_title": "Automation Systems",
+        "sec_port": "Portfolio & Achievements",
+        "port_1_title": "AI Business Assistant",
+        "port_1_desc": "Developed AI-powered support concepts using Google Sheets, Apps Script, HTML, CSS, and JavaScript for customer support automation.",
+        "port_2_title": "Company Automation",
+        "port_2_desc": "Created automation systems to simplify company workflows and reduce repetitive manual data entry operations.",
+        "port_3_title": "Web Applications",
+        "port_3_desc": "Built responsive web applications and business tools for workflow improvement and digital management.",
+        "port_4_title": "International Experience",
+        "port_4_desc": "Successfully adapted to multicultural environments and international manufacturing standards across multiple countries.",
+        "sec_diff": "Why I Am Different",
+        "diff_1_title": "Industrial Knowledge",
+        "diff_1_desc": "Hands-on experience in industrial coating, manufacturing operations, and quality-focused production systems.",
+        "diff_2_title": "International Sales Experience",
+        "diff_2_desc": "Customer communication, client handling, sales operations, and cross-cultural business interaction.",
+        "diff_3_title": "Technology & AI",
+        "diff_3_desc": "Combining AI tools, automation, and digital systems with practical industrial experience.",
+        "sec_vision": "Vision & Contact",
+        "vision_title": "Future Vision",
+        "vision_desc": "My goal is to combine manufacturing expertise with AI technology, automation, and international business development to create smarter and more efficient systems for the future.",
+        "vision_quote": "“The future belongs to people who combine practical experience with technology.”",
+        "contact_title": "Contact",
+        "footer_text": "© 2026 Subrata Mondal | Executive 8D Portfolio Presentation",
+        
+        "lang_list_html": "<li><i class='ph ph-check-circle'></i> English</li><li><i class='ph ph-check-circle'></i> Arabic</li><li><i class='ph ph-check-circle'></i> Hindi</li><li><i class='ph ph-check-circle'></i> Bangla</li><li><i class='ph ph-check-circle'></i> Basic Polish</li>",
+        "core_list_html": "<li><i class='ph ph-check-circle'></i> Technical Problem Solving</li><li><i class='ph ph-check-circle'></i> Industrial Manufacturing</li><li><i class='ph ph-check-circle'></i> AI Automation</li><li><i class='ph ph-check-circle'></i> Team Leadership</li><li><i class='ph ph-check-circle'></i> Customer Communication</li>",
+        "skill_list_html": "<li><span class='highlight'>Surface Prep:</span> Sandblasting & Finishing</li><li><span class='highlight'>Coating:</span> Airless Spray Painting</li><li><span class='highlight'>Industrial:</span> Powder Coating Support</li><li><span class='highlight'>Specialized:</span> Intumescent Coating</li><li><span class='highlight'>Quality:</span> European Standards</li>",
+        "ai_list_html": "<li><i class='ph ph-check-circle'></i> Completed Advanced AI Course</li><li><i class='ph ph-check-circle'></i> Practical AI implementation</li><li><i class='ph ph-check-circle'></i> AI workflow solutions</li><li><i class='ph ph-check-circle'></i> Prompt engineering</li>",
+        "web_list_html": "<li><i class='ph ph-check-circle'></i> HTML, CSS, JavaScript</li><li><i class='ph ph-check-circle'></i> Responsive web applications</li><li><i class='ph ph-check-circle'></i> Business dashboards</li><li><i class='ph ph-check-circle'></i> Smart digital systems</li>",
+        "auto_list_html": "<li><i class='ph ph-check-circle'></i> Google Apps Script</li><li><i class='ph ph-check-circle'></i> Google Sheets automation</li><li><i class='ph ph-check-circle'></i> Excel workflow systems</li><li><i class='ph ph-check-circle'></i> Data entry reduction</li>"
+    },
+    "pl": {
+        "name": "SUBRATA MONDAL",
+        "title": "Specjalista ds. Powłok Przemysłowych • Pasjonat AI i Automatyzacji • Międzynarodowy Rozwój Biznesu",
+        "hero_desc": "Łączenie wiedzy z zakresu produkcji przemysłowej, międzynarodowego doświadczenia biznesowego, innowacji AI i cyfrowej automatyzacji w celu tworzenia inteligentniejszych rozwiązań biznesowych i globalnych możliwości rozwoju.",
+        "btn_call": "Zadzwoń",
+        "btn_email": "E-mail",
+        "btn_download": "Pobierz CV",
+        "sec_prof": "Profil Zawodowy",
+        "card_global_title": "Globalne Doświadczenie",
+        "card_global_desc": "Doświadczony specjalista z międzynarodowym doświadczeniem zawodowym w Indiach, Katarze, ZEA i Polsce.",
+        "card_lang_title": "Języki",
+        "card_core_title": "Główne Atuty",
+        "sec_journey": "Międzynarodowa Kariera",
+        "time_ind_title": "Indie",
+        "time_ind_desc": "Rozpoczęcie kariery w piaskowaniu i malowaniu natryskowym z silnym naciskiem na powłoki przemysłowe i przygotowanie powierzchni.",
+        "time_qat_title": "Katar",
+        "time_qat_desc": "Praca w obszarze komunikacji z klientem, sprzedaży, obsługi klienta, pomiarów i koordynacji instalacji.",
+        "time_uae_title": "Dubaj",
+        "time_uae_desc": "Rozszerzenie doświadczenia w sprzedaży i wsparciu technicznym podczas współpracy z międzynarodowymi klientami.",
+        "time_pol_title": "Polska — Vinci Play",
+        "time_pol_desc": "Obecnie pracuję w produkcji przemysłowej, malowaniu ogniochronnym, piaskowaniu, obróbce wykończeniowej i systemach jakości.",
+        "sec_tech": "Wiedza Techniczna",
+        "card_ind_skills": "Umiejętności Przemysłowe",
+        "card_skill_levels": "Poziom Umiejętności",
+        "skill_1": "Piaskowanie",
+        "skill_2": "Malowanie Natryskowe",
+        "skill_3": "Powłoki Przemysłowe",
+        "skill_4": "Zapewnienie Jakości",
+        "sec_ai": "Umiejętności AI i Technologiczne",
+        "ai_title": "Sztuczna Inteligencja",
+        "web_title": "Rozwój Webowy",
+        "auto_title": "Systemy Automatyzacji",
+        "sec_port": "Portfolio i Osiągnięcia",
+        "port_1_title": "Asystent Biznesowy AI",
+        "port_1_desc": "Opracowanie koncepcji wsparcia opartych na AI za pomocą Google Sheets, Apps Script, HTML, CSS i JavaScript.",
+        "port_2_title": "Automatyzacja Firmy",
+        "port_2_desc": "Tworzenie systemów automatyzacji w celu uproszczenia procesów w firmie i redukcji wprowadzania danych.",
+        "port_3_title": "Aplikacje Webowe",
+        "port_3_desc": "Budowa responsywnych aplikacji internetowych i narzędzi biznesowych do ulepszania zarządzania cyfrowego.",
+        "port_4_title": "Międzynarodowe Doświadczenie",
+        "port_4_desc": "Skuteczna adaptacja do środowisk wielokulturowych i międzynarodowych standardów produkcyjnych w wielu krajach.",
+        "sec_diff": "Co Mnie Wyróżnia",
+        "diff_1_title": "Wiedza Przemysłowa",
+        "diff_1_desc": "Praktyczne doświadczenie w powłokach przemysłowych, operacjach produkcyjnych i systemach zorientowanych na jakość.",
+        "diff_2_title": "Doświadczenie w Sprzedaży",
+        "diff_2_desc": "Komunikacja z klientem, operacje sprzedażowe i interakcje biznesowe w środowisku międzykulturowym.",
+        "diff_3_title": "Technologia i AI",
+        "diff_3_desc": "Łączenie narzędzi AI, automatyzacji i systemów cyfrowych z praktycznym doświadczeniem przemysłowym.",
+        "sec_vision": "Wizja i Kontakt",
+        "vision_title": "Wizja Przyszłości",
+        "vision_desc": "Moim celem jest połączenie wiedzy produkcyjnej z technologią AI, automatyzacją i rozwojem biznesu, aby tworzyć inteligentniejsze systemy dla przyszłości.",
+        "vision_quote": "„Przyszłość należy do ludzi, którzy łączą praktyczne doświadczenie z technologią.”",
+        "contact_title": "Kontakt",
+        "footer_text": "© 2026 Subrata Mondal | Prezentacja Portfolio 8D",
+        
+        "lang_list_html": "<li><i class='ph ph-check-circle'></i> Angielski</li><li><i class='ph ph-check-circle'></i> Arabski</li><li><i class='ph ph-check-circle'></i> Hindi</li><li><i class='ph ph-check-circle'></i> Bengalski</li><li><i class='ph ph-check-circle'></i> Podstawowy Polski</li>",
+        "core_list_html": "<li><i class='ph ph-check-circle'></i> Rozwiązywanie problemów</li><li><i class='ph ph-check-circle'></i> Produkcja przemysłowa</li><li><i class='ph ph-check-circle'></i> Automatyzacja AI</li><li><i class='ph ph-check-circle'></i> Zarządzanie zespołem</li><li><i class='ph ph-check-circle'></i> Komunikacja z klientem</li>",
+        "skill_list_html": "<li><span class='highlight'>Przygotowanie:</span> Piaskowanie i wykończenie</li><li><span class='highlight'>Systemy:</span> Malowanie natryskowe</li><li><span class='highlight'>Powłoki:</span> Wsparcie malowania proszkowego</li><li><span class='highlight'>Farby:</span> Powłoki ogniochronne</li><li><span class='highlight'>Jakość:</span> Normy europejskie</li>",
+        "ai_list_html": "<li><i class='ph ph-check-circle'></i> Ukończony Zaawansowany Kurs AI</li><li><i class='ph ph-check-circle'></i> Praktyczna wiedza z AI</li><li><i class='ph ph-check-circle'></i> Rozwiązania workflow AI</li><li><i class='ph ph-check-circle'></i> Inżynieria promptów</li>",
+        "web_list_html": "<li><i class='ph ph-check-circle'></i> HTML, CSS, JavaScript</li><li><i class='ph ph-check-circle'></i> Responsywne aplikacje webowe</li><li><i class='ph ph-check-circle'></i> Tworzenie paneli biznesowych</li><li><i class='ph ph-check-circle'></i> Inteligentne systemy cyfrowe</li>",
+        "auto_list_html": "<li><i class='ph ph-check-circle'></i> Google Apps Script</li><li><i class='ph ph-check-circle'></i> Automatyzacja Google Sheets</li><li><i class='ph ph-check-circle'></i> Systemy workflow Excel</li><li><i class='ph ph-check-circle'></i> Redukcja wprowadzania danych</li>"
+    }
+};
+
+let currentLang = "en";
+
+function initLists() {
+    document.getElementById('lang_list').innerHTML = translations[currentLang]["lang_list_html"];
+    document.getElementById('core_list').innerHTML = translations[currentLang]["core_list_html"];
+    document.getElementById('skill_list').innerHTML = translations[currentLang]["skill_list_html"];
+    document.getElementById('ai_list').innerHTML = translations[currentLang]["ai_list_html"];
+    document.getElementById('web_list').innerHTML = translations[currentLang]["web_list_html"];
+    document.getElementById('auto_list').innerHTML = translations[currentLang]["auto_list_html"];
+}
+
+function toggleLanguage() {
+    currentLang = currentLang === "en" ? "pl" : "en";
+    
+    // Update button text
+    document.getElementById('lang-btn-text').innerText = currentLang === "en" ? "Zmień na Polski" : "Switch to English";
+    
+    // Update standard text
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(translations[currentLang][key]) {
+            el.innerHTML = translations[currentLang][key];
+        }
+    });
+
+    // Update lists
+    initLists();
+}
+
+// CHATBOT MODAL LOGIC
+function openPhoneModal(e, url) {
+    e.preventDefault();
+    const iframe = document.getElementById('chatbotIframe');
+    const modal = document.getElementById('phoneModal');
+    
+    // Set iframe source
+    iframe.src = url;
+    
+    // Open Modal and freeze background scrolling
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePhoneModal() {
+    const modal = document.getElementById('phoneModal');
+    const iframe = document.getElementById('chatbotIframe');
+    
+    // Close Modal and restore scrolling
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    
+    // Clear the iframe source slightly after the close animation completes
+    setTimeout(() => {
+        iframe.src = '';
+    }, 400);
+}
+
+// Run on load to populate lists
+window.onload = initLists;
+</script>
+
+</body>
+</html>
